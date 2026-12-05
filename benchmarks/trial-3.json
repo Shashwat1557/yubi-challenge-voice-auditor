@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "calls": 100000,
+  "engine": "native",
+  "python": "3.12.7",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "machine": "arm64",
+  "generation_seconds": 29.363,
+  "audit_seconds": 11.31,
+  "calls_per_second": 8841.4,
+  "findings": 300000,
+  "review_fraction": 0.0391,
+  "process_peak_rss_mib": 27.1
+}

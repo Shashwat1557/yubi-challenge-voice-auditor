@@ -1,0 +1,15 @@
+name: Verify frozen checkout
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  pinned-demo:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build, test and audit sample within three minutes
+        timeout-minutes: 3
+        run: |
+          docker build -t yubi-audit .
+          docker run --rm yubi-audit
+          docker run --rm yubi-audit sh -c 'python -m src.audit >/dev/null && python -c "import json,pathlib; read=lambda p:[json.loads(s) for s in pathlib.Path(p).read_text().splitlines()]; assert read(\"results/findings.jsonl\")==read(\"tests/fixtures/expected.jsonl\")"'

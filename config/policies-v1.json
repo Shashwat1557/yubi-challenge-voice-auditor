@@ -1,0 +1,33 @@
+{
+  "policy_version": 1,
+  "schema_version": 1,
+  "policies": {
+    "P1": {
+      "enabled": true,
+      "disclosure": "sensitive_disclosure",
+      "verified": "verification_succeeded"
+    },
+    "P2": {
+      "enabled": true,
+      "opt_out": "opt_out",
+      "restricted_direction": "outbound",
+      "caller_cues": [
+        "stop calling me",
+        "do not call me again"
+      ]
+    },
+    "P3": {
+      "enabled": true,
+      "request": "handoff_requested",
+      "resolution": [
+        "handoff_completed",
+        "handoff_withdrawn"
+      ],
+      "end": "call_ended",
+      "caller_cues": [
+        "i want to speak to a person",
+        "please transfer me to a human"
+      ]
+    }
+  }
+}

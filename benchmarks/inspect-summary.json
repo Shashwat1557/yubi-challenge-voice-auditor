@@ -1,0 +1,30 @@
+{
+  "total_samples": 8,
+  "completed_samples": 8,
+  "scores": [
+    {
+      "name": "exact_findings",
+      "scorer": "exact_findings",
+      "scored_samples": 8,
+      "unscored_samples": 0,
+      "params": {},
+      "metrics": {
+        "accuracy": {
+          "name": "accuracy",
+          "value": 1.0,
+          "params": {}
+        },
+        "stderr": {
+          "name": "stderr",
+          "value": 0.0,
+          "params": {}
+        }
+      }
+    }
+  ],
+  "headline": {
+    "scorer": "exact_findings",
+    "score": "exact_findings",
+    "metric": "accuracy"
+  }
+}
