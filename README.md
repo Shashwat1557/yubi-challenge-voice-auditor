@@ -58,3 +58,19 @@ The labeled fixture defines reason codes for the cases it covers. Additional rev
 ## Reference examples
 
 The input in tests/fixtures/calls.jsonl is deliberately in reverse call order. The independently specified expected.jsonl contains three findings per call. Compare full rows, including ordered evidence lists. In a2, failed verification precedes disclosure, a1's earlier opt-out applies, and a request is still open at the end. All three rules have evidence for a violation. In f2, the call begins in the same second as f1's opt-out, so P2 requires review.
+
+### Benchmark with transcripts on every call
+
+Activate the framework environment above and run:
+
+```sh
+python -m src.transcript_benchmark --calls 100000 --seed 42 --engines native nemo
+```
+
+This workload gives every call a multi-turn transcript with both speakers. Eight scripted scenarios cover disclosure, opt-outs, handoffs, missing events, and speech that should not trigger a review. Each pair of calls shares a recipient so an earlier opt-out can affect the second call. The runner generates one JSONL file, feeds that exact file to both engines, checks each policy status against the script labels, then compares the complete findings by SHA-256. Generation and label checking are excluded from audit timing. The native and NeMo paths share the same deterministic cue rules. The result measures throughput and correctness on these synthetic scripts; real-call language coverage requires separately labeled conversations.
+
+The seed and input checksum in `benchmarks/transcripts-100k.json` identify the generated dataset. To keep a local copy of the call records and reference labels:
+
+```sh
+python -c "from pathlib import Path; from src.transcript_benchmark import generate; print(generate(Path('calls-100k.jsonl'), Path('labels-100k.jsonl'), 100000, 42))"
+```

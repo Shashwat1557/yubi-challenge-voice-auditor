@@ -1,0 +1,73 @@
+{
+  "calls": 100000,
+  "transcript_turns": 524988,
+  "scenarios": {
+    "early_disclosure": 12518,
+    "handoff": 12495,
+    "cue_only": 12419,
+    "missing_request": 12504,
+    "verified": 12493,
+    "negated": 12515,
+    "pending": 12461,
+    "opt_out": 12595
+  },
+  "input_sha256": "0e3c60e8b1bee7636e7d3d2720a370617cdd8478408c30d0ef59e6d1ec90762a",
+  "input_bytes": 90948827,
+  "seed": 42,
+  "python": "3.12.1",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "generation_seconds": 1.662,
+  "runs": [
+    {
+      "engine": "native",
+      "audit_seconds": 6.413,
+      "calls_per_second": 15594.3,
+      "findings_sha256": "c1cfa703877afec9c1349db3616124fe4d87ad98fce47b6b5bcc56ce032b45af",
+      "verified_statuses": 300000,
+      "by_policy": {
+        "P1": {
+          "VIOLATION": 12518,
+          "NOT_APPLICABLE": 74989,
+          "PASS": 12493
+        },
+        "P2": {
+          "PASS": 76654,
+          "REVIEW": 17035,
+          "VIOLATION": 6311
+        },
+        "P3": {
+          "NOT_APPLICABLE": 62540,
+          "PASS": 12495,
+          "REVIEW": 12504,
+          "VIOLATION": 12461
+        }
+      }
+    },
+    {
+      "engine": "nemo",
+      "audit_seconds": 7.124,
+      "calls_per_second": 14037.3,
+      "findings_sha256": "c1cfa703877afec9c1349db3616124fe4d87ad98fce47b6b5bcc56ce032b45af",
+      "verified_statuses": 300000,
+      "by_policy": {
+        "P1": {
+          "VIOLATION": 12518,
+          "NOT_APPLICABLE": 74989,
+          "PASS": 12493
+        },
+        "P2": {
+          "PASS": 76654,
+          "REVIEW": 17035,
+          "VIOLATION": 6311
+        },
+        "P3": {
+          "NOT_APPLICABLE": 62540,
+          "PASS": 12495,
+          "REVIEW": 12504,
+          "VIOLATION": 12461
+        }
+      },
+      "nemoguardrails_version": "0.24.1"
+    }
+  ]
+}
